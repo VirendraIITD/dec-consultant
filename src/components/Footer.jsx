@@ -30,7 +30,10 @@ function Footer() {
               />
               <div className="flex flex-col">
                 <span className="text-xl font-bold text-white leading-tight">
-                  Douglas Educational Consultants
+                  Douglas Educational Consultants<br /> 
+                  <span className="text-sky text-sm font-semibold tracking-wide">
+                  Delhi, India
+                </span>
                 </span>
 
               </div>
