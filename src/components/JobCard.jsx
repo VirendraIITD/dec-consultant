@@ -1,54 +1,40 @@
 import { Link } from 'react-router-dom';
 
 function JobCard({ job }) {
-  // Category color mapping
-  const categoryColors = {
-    Engineering: 'bg-sky',
-    Law: 'bg-purple-500',
-    Management: 'bg-emerald',
-    Others: 'bg-amber',
-  };
-
   return (
-    <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-100 hover:shadow-md transition">
-      {/* Category badge */}
-      <span
-        className={`inline-block px-3 py-1 rounded-full text-xs font-medium text-white ${
-          categoryColors[job.category] || 'bg-gray-400'
-        }`}
-      >
-        {job.category}
-      </span>
+    <div className="bg-white p-6 rounded-2xl shadow-sm border border-gray-100 hover:shadow-md hover:border-navy transition-all duration-300 flex flex-col justify-between">
+      <div>
+        {/* Navy Badge */}
+        <span className="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-navy">
+          {job.category}
+        </span>
 
-      {/* Job title */}
-      <h3 className="text-lg font-semibold text-navy mt-3 mb-1">
-        {job.title}
-      </h3>
+        <h3 className="text-xl font-bold text-navy mt-4 mb-1">
+          {job.title}
+        </h3>
 
-      {/* Location + sub category */}
-      <p className="text-sm text-gray-500 mb-3">
-        📍 {job.location} {job.sub_category && `• ${job.sub_category}`}
-      </p>
+        <p className="text-sm text-charcoal/60 mb-4">
+          📍 {job.location} {job.sub_category && `• ${job.sub_category}`}
+        </p>
 
-      {/* Description */}
-      <p className="text-sm text-gray-600 mb-4 line-clamp-2">
-        {job.description}
-      </p>
+        <p className="text-sm text-charcoal/80 mb-6 line-clamp-2">
+          {job.description}
+        </p>
+      </div>
 
-      {/* Footer */}
-      <div className="flex items-center justify-between pt-3 border-t border-gray-100">
-        <span className="text-xs text-gray-400">
+      <div className="flex items-center justify-between pt-4 border-t border-gray-100">
+        <span className="text-xs font-semibold text-charcoal/50">
           Deadline: {new Date(job.deadline).toLocaleDateString('en-IN')}
         </span>
         <Link
           to={`/jobs/${job.id}`}
-          className="bg-navy text-white px-4 py-2 rounded-lg text-sm font-medium hover:bg-sky transition"
+          className="text-sm font-bold text-navy hover:text-sky transition-colors"
         >
-          View →
+          View Details →
         </Link>
       </div>
     </div>
   );
 }
 
-export default JobCard;
+export default JobCard; // ⬅ THIS LINE IS CRITICAL

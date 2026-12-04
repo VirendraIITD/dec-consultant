@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
 import { useParams, useNavigate, Link } from 'react-router-dom';
+import { supabase } from '../lib/supabaseClient';
 import { jobsAPI } from '../lib/api';
 import Navbar from '../components/Navbar';
-import Footer from '../components/Footer'; // ⬅ ADDED IMPORT
-import Button from '../components/Button'; 
+import Footer from '../components/Footer';
+import Button from '../components/Button'; // ⬅ IMPORTED PREMIUM BUTTON
 
 function JobDetail() {
   const { id } = useParams();
@@ -13,35 +14,30 @@ function JobDetail() {
   const [error, setError] = useState(null);
 
   useEffect(() => {
-  async function fetchJob() {
-    try {
-      const data = await jobsAPI.getById(id); // ⬅ Using the Waiter
-      setJob(data);
-    } catch (error) {
-      setError('Job not found');
-    } finally {
-      setLoading(false);
+    async function fetchJob() {
+      try {
+        const data = await jobsAPI.getById(id);
+        setJob(data);
+      } catch (err) {
+        setError('Job not found');
+      } finally {
+        setLoading(false);
+      }
     }
-  }
-  fetchJob();
-}, [id]);
+    fetchJob();
+  }, [id]);
 
   async function handleApply() {
+    // 1. Check if user is logged in
     const { data } = await supabase.auth.getUser();
     if (!data.user) {
       alert('Please login to apply for this job');
       navigate('/login');
       return;
     }
+    // 2. Redirect to apply form
     navigate(`/apply/${id}`);
   }
-
-  const categoryColors = {
-    Engineering: 'bg-sky',
-    Law: 'bg-purple-500',
-    Management: 'bg-emerald',
-    Others: 'bg-amber',
-  };
 
   if (loading) {
     return (
@@ -72,31 +68,18 @@ function JobDetail() {
   }
 
   return (
-    // ⬅ CHANGED: Added flex flex-col
     <div className="min-h-screen flex flex-col bg-cream">
       <Navbar />
 
-      {/* ⬅ CHANGED: Added flex-grow and w-full */}
       <div className="flex-grow w-full max-w-5xl mx-auto px-4 py-10">
-        
-        {/* Back link */}
-        <Link
-          to="/jobs"
-          className="text-charcoal/60 hover:text-sky text-sm mb-4 inline-block"
-        >
+        <Link to="/jobs" className="text-charcoal/60 hover:text-sky text-sm mb-4 inline-block">
           ← Back to all jobs
         </Link>
 
-        {/* Main Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-
           {/* LEFT: Job Details */}
           <div className="lg:col-span-2 bg-white p-8 rounded-2xl shadow-sm">
-            <span
-              className={`inline-block px-3 py-1 rounded-full text-xs font-medium text-white ${
-                categoryColors[job.category] || 'bg-gray-400'
-              }`}
-            >
+            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-navy">
               {job.category}
             </span>
 
@@ -114,28 +97,22 @@ function JobDetail() {
 
             <hr className="my-6 border-gray-100" />
 
-            <h2 className="text-xl font-bold text-navy mb-3">
-              Job Description
-            </h2>
+            <h2 className="text-xl font-bold text-navy mb-3">Job Description</h2>
             <p className="text-charcoal/80 leading-relaxed mb-6">
               {job.description || 'No description provided.'}
             </p>
 
             {job.requirements && (
               <>
-                <h2 className="text-xl font-bold text-navy mb-3">
-                  Requirements
-                </h2>
-                <p className="text-charcoal/80 leading-relaxed">
-                  {job.requirements}
-                </p>
+                <h2 className="text-xl font-bold text-navy mb-3">Requirements</h2>
+                <p className="text-charcoal/80 leading-relaxed">{job.requirements}</p>
               </>
             )}
           </div>
 
           {/* RIGHT: Apply Card */}
           <div className="lg:col-span-1">
-            <div className="bg-white p-6 rounded-2xl shadow-sm sticky top-24">
+            <div className="bg-white p-6 rounded-2xl shadow-sm sticky top-24 border border-gray-100">
               <h3 className="text-lg font-bold text-navy mb-4">
                 Interested in this role?
               </h3>
@@ -161,7 +138,13 @@ function JobDetail() {
                 </div>
               </div>
 
-              <Button onClick={handleApply} fullWidth={true} rounded="rounded-xl" className="py-3">
+              {/* 🎯 APPLY NOW BUTTON WITH LASER */}
+              <Button 
+                onClick={handleApply} 
+                fullWidth={true} 
+                rounded="rounded-xl" 
+                className="py-3"
+              >
                 Apply Now →
               </Button>
 
@@ -170,11 +153,9 @@ function JobDetail() {
               </p>
             </div>
           </div>
-
         </div>
       </div>
 
-      {/* ⬅ ADDED: Footer */}
       <Footer />
     </div>
   );
