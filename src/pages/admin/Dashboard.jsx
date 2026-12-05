@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
-import { authAPI, dashboardAPI } from '../../lib/api'; // ⬅ NEW API IMPORTS
+import { authAPI, dashboardAPI } from '../../lib/api';
 import Navbar from '../../components/Navbar';
 import Button from '../../components/Button'; 
 
@@ -14,7 +14,6 @@ function Dashboard() {
   useEffect(() => {
     async function checkAdminAndLoad() {
       try {
-        // 1. Check if user is admin via API
         const user = await authAPI.getCurrentUser();
         if (!user) { navigate('/login'); return; }
 
@@ -25,11 +24,9 @@ function Dashboard() {
           return;
         }
 
-        // 2. Fetch stats via API
         const statsData = await dashboardAPI.getStats();
         setStats(statsData);
 
-        // 3. Fetch recent applications via API
         const recent = await dashboardAPI.getRecentApplications();
         setRecentApplications(recent || []);
       } catch (err) {
@@ -56,7 +53,8 @@ function Dashboard() {
             <h1 className="text-3xl font-bold text-navy">Admin Dashboard</h1>
             <p className="text-charcoal/60 mt-1">Manage recruitment & hiring pipeline</p>
           </div>
-          <Button to="/admin/create-job" rounded="rounded-lg" className="px-5 py-2">
+          {/* 🎯 TOP CREATE JOB BUTTON */}
+          <Button onClick={() => navigate('/admin/create-job')} rounded="rounded-lg" className="px-5 py-2">
             ➕ Create New Job
           </Button>
         </div>
@@ -69,10 +67,10 @@ function Dashboard() {
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-          <QuickAction to="/admin/create-job" icon="➕" title="Create Job" description="Post a new job opening" />
-          <QuickAction to="/admin/manage-jobs" icon="📋" title="Manage Jobs" description="Edit or delete job posts" />
-          <QuickAction to="/admin/applications" icon="📄" title="View Applications" description="Review candidate applications" />
-          <QuickAction to="/admin/talent-pool" icon="🎯" title="Talent Pool" description="Browse general resumes" />
+          <QuickAction onClick={() => navigate('/admin/create-job')} icon="➕" title="Create Job" description="Post a new job opening" />
+          <QuickAction onClick={() => navigate('/admin/manage-jobs')} icon="📋" title="Manage Jobs" description="Edit or delete job posts" />
+          <QuickAction onClick={() => navigate('/admin/applications')} icon="📄" title="View Applications" description="Review candidate applications" />
+          <QuickAction onClick={() => navigate('/admin/talent-pool')} icon="🎯" title="Talent Pool" description="Browse general resumes" />
         </div>
 
         <div className="bg-white p-6 rounded-2xl shadow-sm">
@@ -121,11 +119,12 @@ function StatCard({ icon, label, value, color }) {
   );
 }
 
-function QuickAction({ to, icon, title, description }) {
+// 🎯 QuickAction now uses onClick instead of 'to'
+function QuickAction({ onClick, icon, title, description }) {
   return (
-    <Link to={to} className="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 block">
+    <div onClick={onClick} className="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 block cursor-pointer">
       <div className="text-3xl mb-2">{icon}</div><div className="font-semibold text-navy">{title}</div><div className="text-sm text-charcoal/60">{description}</div>
-    </Link>
+    </div>
   );
 }
 
