@@ -1,36 +1,45 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useSearchParams, Link } from 'react-router-dom';
 import { jobsAPI } from '../lib/api';
 import Navbar from '../components/Navbar';
+import Footer from '../components/Footer';
 import JobCard from '../components/JobCard';
 import CategoryFilter from '../components/CategoryFilter';
-import Footer from '../components/Footer';
-import Button from '../components/Button'; 
+import Button from '../components/Button';
 
 function JobListings() {
+  const [searchParams] = useSearchParams();
+  const urlCategory = searchParams.get('category') || 'all'; // ⬅ Reads URL parameter
+
   const [jobs, setJobs] = useState([]);
   const [filteredJobs, setFilteredJobs] = useState([]);
-  const [activeCategory, setActiveCategory] = useState('all');
+  const [activeCategory, setActiveCategory] = useState(urlCategory);
   const [loading, setLoading] = useState(true);
 
-  // Fetch jobs from Supabase on page load
+  // Fetch jobs on load
   useEffect(() => {
-  async function fetchJobs() {
-    try {
-      // Ask the waiter for the jobs!
-      const data = await jobsAPI.getAllActive();
-      setJobs(data);
-      setFilteredJobs(data);
-    } catch (error) {
-      console.error('Error fetching jobs:', error);
-    } finally {
-      setLoading(false);
+    async function fetchJobs() {
+      try {
+        const data = await jobsAPI.getAllActive();
+        setJobs(data);
+        
+        // Automatically filter based on the URL on load
+        if (urlCategory === 'all') {
+          setFilteredJobs(data);
+        } else {
+          const filtered = data.filter((job) => job.category === urlCategory);
+          setFilteredJobs(filtered);
+        }
+      } catch (err) {
+        console.error('Error fetching jobs:', err);
+      } finally {
+        setLoading(false);
+      }
     }
-  }
-  fetchJobs();
-}, []);
+    fetchJobs();
+  }, [urlCategory]); // Re-run if the URL changes
 
-  // Filter when category changes
+  // Handle clicking the filter pills on the page
   function handleCategoryFilter(category) {
     setActiveCategory(category);
     if (category === 'all') {
@@ -43,28 +52,23 @@ function JobListings() {
   return (
     <div className="min-h-screen flex flex-col bg-cream">
       <Navbar />
-      {/* Add flex-grow to this div */}
-      <div className="flex-grow max-w-6xl w-full mx-auto px-4 py-10"></div>
 
-      <div className="max-w-6xl mx-auto px-4 py-10">
-        {/* Heading */}
+      <div className="flex-grow w-full max-w-6xl mx-auto px-4 py-10">
         <h1 className="text-4xl font-bold text-navy text-center mb-2">
           Open Positions
         </h1>
         <p className="text-charcoal/60 text-center mb-4">
-          Find your next opportunity at DEC Consultant
+          Find your next opportunity at Douglas Educational Consultants
         </p>
 
-        {/* Filter */}
         <CategoryFilter active={activeCategory} onSelect={handleCategoryFilter} />
 
-        {/* Jobs */}
         {loading ? (
           <p className="text-center text-gray-400 py-12">Loading jobs...</p>
         ) : filteredJobs.length === 0 ? (
-          <p className="text-center text-gray-400 py-12">
-            No jobs found in this category.
-          </p>
+          <div className="text-center py-12">
+            <p className="text-gray-400 mb-4">No jobs found in this category.</p>
+          </div>
         ) : (
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4 mt-4">
             {filteredJobs.map((job) => (
@@ -73,9 +77,8 @@ function JobListings() {
           </div>
         )}
 
-        {/* Talent Pool CTA */}
-        <div className="bg-amber/10 border-2 border-amber rounded-2xl p-6 text-center mt-10">
-          <h3 className="text-lg font-bold text-charcoal mb-1">
+        <div className="bg-navy/5 border-2 border-navy/20 rounded-2xl p-6 text-center mt-10">
+          <h3 className="text-lg font-bold text-navy mb-1">
             Didn't find what you're looking for?
           </h3>
           <p className="text-sm text-charcoal/70 mb-4">
@@ -86,6 +89,7 @@ function JobListings() {
           </Button>
         </div>
       </div>
+
       <Footer />
     </div>
   );

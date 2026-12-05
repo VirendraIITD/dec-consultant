@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Button from '../components/Button'; // ⬅ Imported the premium Button component
+import Button from '../components/Button';
 
 const categories = [
   { name: 'Engineering', icon: '⚙️' },
@@ -36,7 +36,6 @@ function Home() {
           Douglas Educational Consultants connects top talent with leading organizations.
         </p>
         
-        {/* 🎯 Using the Button component for the Hero CTA */}
         <Button to="/jobs" rounded="rounded-full" className="px-8 text-base">
           Browse Jobs →
         </Button>
@@ -51,8 +50,8 @@ function Home() {
           {categories.map((cat) => (
             <Link
               key={cat.name}
-              to={`/jobs?category=${cat.name}`}
-              /* 🎯 Clean white cards with a Navy border on hover */
+              /* 🎯 THIS LINK PASSES THE CATEGORY TO THE JOBS PAGE */
+              to={`/jobs?category=${encodeURIComponent(cat.name)}`}
               className="bg-white p-6 rounded-2xl shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-300 text-center border-2 border-transparent hover:border-navy flex flex-col items-center justify-center"
             >
               <div className="text-4xl mb-3">{cat.icon}</div>
@@ -64,7 +63,6 @@ function Home() {
 
       {/* TALENT POOL CTA */}
       <section className="max-w-4xl mx-auto px-4 pb-16 w-full">
-        {/* 🎯 Replaced Amber box with a clean Navy-tinted box */}
         <div className="bg-navy/5 border-2 border-navy/20 rounded-2xl p-8 text-center hover:border-navy transition-colors duration-300">
           <h3 className="text-2xl font-bold text-navy mb-2">
             Didn't find a matching role?
@@ -73,7 +71,6 @@ function Home() {
             Join our Talent Pool — we'll contact you when a suitable job opens.
           </p>
           
-          {/* 🎯 Using the Button component for the Talent Pool CTA */}
           <Button to="/talent-pool" rounded="rounded-full" className="px-6 py-2.5">
             📩 Submit Resume
           </Button>

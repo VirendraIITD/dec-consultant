@@ -1,8 +1,19 @@
 const CATEGORIES = [
   { id: 'all', label: 'All', icon: '📋' },
   { id: 'Engineering', label: 'Engineering', icon: '⚙️' },
-  { id: 'Law', label: 'Law', icon: '⚖️' },
   { id: 'Management', label: 'Management', icon: '📊' },
+  { id: 'Legal Studies', label: 'Legal Studies', icon: '⚖️' },
+  { id: 'Architecture', label: 'Architecture', icon: '📐' },
+  { id: 'Agriculture', label: 'Agriculture', icon: '🌾' },
+  { id: 'Nursing', label: 'Nursing', icon: '🩺' },
+  { id: 'Allied Science', label: 'Allied Science', icon: '🔬' },
+  { id: 'Hospitality', label: 'Hospitality', icon: '🏨' },
+  { id: 'Computer Application', label: 'Computer Application', icon: '💻' },
+  { id: 'Media & Mass Communication', label: 'Media & Mass Comm.', icon: '📺' },
+  { id: 'Design', label: 'Design', icon: '🎨' },
+  { id: 'Liberal Arts', label: 'Liberal Arts', icon: '📖' },
+  { id: 'Education', label: 'Education', icon: '🎓' },
+  { id: 'Forensic Sciences', label: 'Forensic Sciences', icon: '🔎' },
   { id: 'Others', label: 'Others', icon: '📁' },
 ];
 
