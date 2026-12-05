@@ -13,6 +13,8 @@ import ViewTalentPool from './pages/admin/ViewTalentPool';
 import CreateJob from './pages/admin/CreateJob';
 import ManageJobs from './pages/admin/ManageJobs';
 import EditJob from './pages/admin/EditJob';
+import ForgotPassword from './pages/ForgotPassword';
+import UpdatePassword from './pages/UpdatePassword';
 
 function App() {
   return (
@@ -31,6 +33,8 @@ function App() {
       <Route path="/admin/create-job" element={<CreateJob />} />
       <Route path="/admin/manage-jobs" element={<ManageJobs />} />
       <Route path="/admin/edit-job/:id" element={<EditJob />} />
+      <Route path="/forgot-password" element={<ForgotPassword />} />
+      <Route path="/update-password" element={<UpdatePassword />} />
     </Routes>
   );
 }

@@ -70,7 +70,11 @@ function Login() {
             </div>
 
             {error && <p className="text-red-500 text-sm text-center bg-red-50 p-2 rounded">{error}</p>}
-
+            <div className="flex justify-end">
+            <Link to="/forgot-password" className="text-sm text-sky hover:underline">
+              Forgot password?
+            </Link>
+            </div>
             <button type="submit" disabled={loading} className="w-full bg-navy text-white py-2 rounded-lg font-medium hover:bg-sky transition disabled:opacity-50 shadow-md">
               {loading ? 'Logging in...' : 'Login'}
             </button>
