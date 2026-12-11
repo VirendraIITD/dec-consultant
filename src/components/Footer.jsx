@@ -57,7 +57,7 @@ function Footer() {
           <div>
             <h4 className="font-semibold text-white mb-4">Contact</h4>
             <ul className="space-y-2 text-sm text-gray-400">
-              <li><a href="mailto:hr@decconsultant.com" className="hover:text-sky transition">hr@decconsultant.com</a></li>
+              <li><a href="mailto:reachdouglas@gmail.com" className="hover:text-sky transition">reachdouglas@gmail.com</a></li>
               <li>
                 <a 
                   href="https://www.linkedin.com/in/jyoti-mathur-2b042732" 
@@ -68,7 +68,7 @@ function Footer() {
                   LinkedIn
                 </a>
               </li>
-              <li><a href="#" className="hover:text-sky transition">Support</a></li>
+              
             </ul>
           </div>
         </div>
