@@ -15,6 +15,8 @@ import ManageJobs from './pages/admin/ManageJobs';
 import EditJob from './pages/admin/EditJob';
 import ForgotPassword from './pages/ForgotPassword';
 import UpdatePassword from './pages/UpdatePassword';
+import PartnerWithUs from './pages/PartnerWithUs';
+import ViewLeads from './pages/admin/ViewLeads';
 
 function App() {
   return (
@@ -35,6 +37,8 @@ function App() {
       <Route path="/admin/edit-job/:id" element={<EditJob />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
       <Route path="/update-password" element={<UpdatePassword />} />
+      <Route path="/partner-with-us" element={<PartnerWithUs />} />
+      <Route path="/admin/leads" element={<ViewLeads />} />
     </Routes>
   );
 }

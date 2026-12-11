@@ -183,3 +183,24 @@ export const dashboardAPI = {
     return data;
   }
 };
+
+// ==========================================
+// 🎯 7. PARTNER LEADS API (For Institutes)
+// ==========================================
+export const partnerAPI = {
+  async submit(leadData) {
+    const { data, error } = await supabase.from('partner_leads').insert(leadData).select().single();
+    if (error) throw error;
+    return data;
+  },
+  async getAll() {
+    const { data, error } = await supabase.from('partner_leads').select('*').order('created_at', { ascending: false });
+    if (error) throw error;
+    return data;
+  },
+  async updateStatus(id, status) {
+    const { data, error } = await supabase.from('partner_leads').update({ status }).eq('id', id).select().single();
+    if (error) throw error;
+    return data;
+  }
+};

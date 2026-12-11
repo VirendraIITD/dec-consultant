@@ -53,12 +53,12 @@ function Dashboard() {
             <h1 className="text-3xl font-bold text-navy">Admin Dashboard</h1>
             <p className="text-charcoal/60 mt-1">Manage recruitment & hiring pipeline</p>
           </div>
-          {/* 🎯 TOP CREATE JOB BUTTON */}
-          <Button onClick={() => navigate('/admin/create-job')} rounded="rounded-lg" className="px-5 py-2">
+          <Button onClick={() => navigate('/admin/create-job')} isSmall={true} rounded="rounded-lg">
             ➕ Create New Job
           </Button>
         </div>
 
+        {/* Top Stats */}
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
           <StatCard icon="💼" label="Active Jobs" value={stats.jobs} color="bg-navy" />
           <StatCard icon="📋" label="Total Applications" value={stats.applications} color="bg-sky" />
@@ -66,13 +66,18 @@ function Dashboard() {
           <StatCard icon="⏳" label="Pending Review" value={stats.pending} color="bg-emerald" />
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+        {/* Quick Actions Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-4 mb-8">
           <QuickAction onClick={() => navigate('/admin/create-job')} icon="➕" title="Create Job" description="Post a new job opening" />
           <QuickAction onClick={() => navigate('/admin/manage-jobs')} icon="📋" title="Manage Jobs" description="Edit or delete job posts" />
           <QuickAction onClick={() => navigate('/admin/applications')} icon="📄" title="View Applications" description="Review candidate applications" />
           <QuickAction onClick={() => navigate('/admin/talent-pool')} icon="🎯" title="Talent Pool" description="Browse general resumes" />
+          
+          {/* 🎯 NEW B2B LEADS CARD */}
+          <QuickAction onClick={() => navigate('/admin/leads')} icon="🏢" title="B2B Leads" description="Institutes wanting to hire" />
         </div>
 
+        {/* Recent Applications Table */}
         <div className="bg-white p-6 rounded-2xl shadow-sm">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-xl font-bold text-navy">Recent Applications</h2>
@@ -119,7 +124,6 @@ function StatCard({ icon, label, value, color }) {
   );
 }
 
-// 🎯 QuickAction now uses onClick instead of 'to'
 function QuickAction({ onClick, icon, title, description }) {
   return (
     <div onClick={onClick} className="bg-white p-5 rounded-2xl shadow-sm hover:shadow-md transition border border-gray-100 block cursor-pointer">
