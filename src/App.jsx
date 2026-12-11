@@ -17,6 +17,7 @@ import ForgotPassword from './pages/ForgotPassword';
 import UpdatePassword from './pages/UpdatePassword';
 import PartnerWithUs from './pages/PartnerWithUs';
 import ViewLeads from './pages/admin/ViewLeads';
+import AboutUs from './pages/AboutUs';
 
 function App() {
   return (
@@ -39,6 +40,7 @@ function App() {
       <Route path="/update-password" element={<UpdatePassword />} />
       <Route path="/partner-with-us" element={<PartnerWithUs />} />
       <Route path="/admin/leads" element={<ViewLeads />} />
+      <Route path="/about" element={<AboutUs />} />
     </Routes>
   );
 }

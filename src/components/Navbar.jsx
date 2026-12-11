@@ -49,10 +49,9 @@ function Navbar() {
     navigate('/');
   }
 
-  // Helper to check if a route is active
   const isActive = (path) => location.pathname === path;
 
-  // A reusable component for the Nav Link with the glowing bottom line
+  // Helper component for the Nav Link with the glowing bottom line
   const NavLink = ({ to, children }) => {
     const active = isActive(to);
     return (
@@ -63,7 +62,6 @@ function Navbar() {
         }`}
       >
         {children}
-        {/* The glowing line (only appears if active) */}
         <span 
           className={`absolute left-0 bottom-0 w-full h-[2px] bg-white transition-all duration-300 ${
             active ? 'opacity-100 shadow-[0_0_8px_rgba(255,255,255,0.8)]' : 'opacity-0'
@@ -99,18 +97,17 @@ function Navbar() {
         </Link>
 
         {/* Navigation Links */}
-        <div className="flex items-center gap-6 md:gap-8">
+        <div className="flex items-center gap-5 md:gap-7">
           
           <NavLink to="/">Home</NavLink>
           <NavLink to="/jobs">Jobs</NavLink>
           <NavLink to="/talent-pool">Talent Pool</NavLink>
-          
-          {/* 🎯 NEW LINK FOR INSTITUTES */}
           <NavLink to="/partner-with-us">Get in Touch</NavLink>
+          <NavLink to="/about">About Us</NavLink>
 
           {/* Admin Link (has a special color since it's a divider) */}
           {role === 'admin' && (
-            <div className="border-l border-white/20 pl-6 md:pl-8 flex items-center">
+            <div className="border-l border-white/20 pl-5 md:pl-7 flex items-center">
               <Link 
                 to="/admin" 
                 className={`relative pb-1 text-sm transition-colors ${
@@ -130,7 +127,7 @@ function Navbar() {
           {/* Auth Buttons */}
           {user ? (
             <div className="flex items-center gap-4">
-              <span className="text-sm text-gray-300 hidden md:block">👤 {user.email.split('@')[0]}</span>
+              <span className="text-sm text-gray-300 hidden lg:block">👤 {user.email.split('@')[0]}</span>
               <Button onClick={handleLogout} isSmall={true}>
                 Logout
               </Button>
