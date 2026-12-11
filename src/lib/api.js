@@ -1,7 +1,7 @@
 import { supabase } from './supabaseClient';
 
 // ==========================================
-// 🎯 1. AUTHENTICATION API (The Bouncer)
+// 🎯 1. AUTHENTICATION API
 // ==========================================
 export const authAPI = {
   async login(email, password) {
@@ -9,22 +9,18 @@ export const authAPI = {
     if (error) throw error;
     return data;
   },
-  
   async logout() {
     await supabase.auth.signOut();
   },
-  
   async getCurrentUser() {
     const { data } = await supabase.auth.getUser();
     return data.user;
   },
-  
   async getProfile(userId) {
     const { data, error } = await supabase.from('profiles').select('*').eq('id', userId).single();
     if (error) throw error;
     return data;
   },
-  
   async signUp(email, password, fullName) {
     const { data: authData, error: authError } = await supabase.auth.signUp({ email, password });
     if (authError) throw authError;
@@ -39,7 +35,7 @@ export const authAPI = {
 };
 
 // ==========================================
-// 🎯 2. JOBS API (The Job Manager)
+// 🎯 2. JOBS API
 // ==========================================
 export const jobsAPI = {
   async getAllActive() {
@@ -48,37 +44,30 @@ export const jobsAPI = {
     if (error) throw error;
     return data;
   },
-  
   async getById(id) {
     const { data, error } = await supabase.from('jobs').select('*').eq('id', id).single();
     if (error) throw error;
     return data;
   },
-  
   async create(jobData) {
     const { data, error } = await supabase.from('jobs').insert(jobData).select().single();
     if (error) throw error;
     return data;
   },
-  
   async update(id, updates) {
     const { data, error } = await supabase.from('jobs').update(updates).eq('id', id).select().single();
     if (error) throw error;
     return data;
   },
-  
   async delete(id) {
     const { error } = await supabase.from('jobs').delete().eq('id', id);
     if (error) throw error;
     return true;
   },
-  
   async getAllWithAppCount() {
-    // Get jobs
     const { data: jobs, error } = await supabase.from('jobs').select('*').order('created_at', { ascending: false });
     if (error) throw error;
     
-    // Get application counts for each job
     const jobsWithCounts = await Promise.all(
       jobs.map(async (job) => {
         const { count } = await supabase.from('applications').select('*', { count: 'exact', head: true }).eq('job_id', job.id);
@@ -90,7 +79,7 @@ export const jobsAPI = {
 };
 
 // ==========================================
-// 🎯 3. APPLICATIONS API (The Resume Reviewer)
+// 🎯 3. APPLICATIONS API
 // ==========================================
 export const applicationsAPI = {
   async submit(applicationData) {
@@ -98,16 +87,14 @@ export const applicationsAPI = {
     if (error) throw error;
     return data;
   },
-  
   async getAll() {
     const { data, error } = await supabase
       .from('applications')
-      .select('*, jobs (title, category, location)') // Join with jobs table
+      .select('*, jobs (title, category, location)')
       .order('applied_at', { ascending: false });
     if (error) throw error;
     return data;
   },
-  
   async updateStatus(id, status) {
     const { data, error } = await supabase.from('applications').update({ status }).eq('id', id).select().single();
     if (error) throw error;
@@ -116,7 +103,7 @@ export const applicationsAPI = {
 };
 
 // ==========================================
-// 🎯 4. TALENT POOL API (The Passive Candidate Manager)
+// 🎯 4. TALENT POOL API
 // ==========================================
 export const talentPoolAPI = {
   async submit(profileData) {
@@ -124,13 +111,11 @@ export const talentPoolAPI = {
     if (error) throw error;
     return data;
   },
-  
   async getAll() {
     const { data, error } = await supabase.from('talent_pool').select('*').order('submitted_at', { ascending: false });
     if (error) throw error;
     return data;
   },
-  
   async updateStatus(id, status) {
     const { data, error } = await supabase.from('talent_pool').update({ status }).eq('id', id).select().single();
     if (error) throw error;
@@ -139,12 +124,11 @@ export const talentPoolAPI = {
 };
 
 // ==========================================
-// 🎯 5. STORAGE API (The Filing Cabinet)
+// 🎯 5. STORAGE API (Resumes)
 // ==========================================
 export const storageAPI = {
   async uploadResume(file, folderPath = '') {
     const fileName = `${folderPath}${folderPath ? '/' : ''}${Date.now()}_${file.name}`;
-    
     const { error: uploadError } = await supabase.storage.from('resumes').upload(fileName, file);
     if (uploadError) throw uploadError;
     
@@ -154,7 +138,7 @@ export const storageAPI = {
 };
 
 // ==========================================
-// 🎯 6. DASHBOARD API (The Statistician)
+// 🎯 6. DASHBOARD API (Stats)
 // ==========================================
 export const dashboardAPI = {
   async getStats() {
@@ -172,7 +156,6 @@ export const dashboardAPI = {
       pending: pendingRes.count || 0,
     };
   },
-  
   async getRecentApplications() {
     const { data, error } = await supabase
       .from('applications')
@@ -188,16 +171,32 @@ export const dashboardAPI = {
 // 🎯 7. PARTNER LEADS API (For Institutes)
 // ==========================================
 export const partnerAPI = {
-  async submit(leadData) {
-    const { data, error } = await supabase.from('partner_leads').insert(leadData).select().single();
+  async submit(formData) {
+    // 1. Create a clean object with ONLY the 6 fields we need
+    const cleanData = {
+      contact_person: formData.contact_person,
+      designation: formData.designation,
+      organization_name: formData.organization_name,
+      contact_number: formData.contact_number,
+      email: formData.email,
+      remarks: formData.remarks || null,
+    };
+
+    // 2. Insert data (Removed .select() to prevent 401 Unauthorized error)
+    const { error } = await supabase
+      .from('partner_leads')
+      .insert([cleanData]);
+
     if (error) throw error;
-    return data;
+    return true;
   },
+  
   async getAll() {
     const { data, error } = await supabase.from('partner_leads').select('*').order('created_at', { ascending: false });
     if (error) throw error;
     return data;
   },
+  
   async updateStatus(id, status) {
     const { data, error } = await supabase.from('partner_leads').update({ status }).eq('id', id).select().single();
     if (error) throw error;
