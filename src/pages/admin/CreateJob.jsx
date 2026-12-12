@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { authAPI, jobsAPI } from '../../lib/api';
 import Navbar from '../../components/Navbar';
-import Button from '../../components/Button'; // ⬅ Added Button
+import Button from '../../components/Button';
 
 function CreateJob() {
   const navigate = useNavigate();
@@ -11,7 +11,15 @@ function CreateJob() {
   const [error, setError] = useState('');
 
   const [formData, setFormData] = useState({
-    title: '', category: '', sub_category: '', location: '', deadline: '', description: '', requirements: '', status: 'active',
+    title: '', 
+    type: 'Academic', // ⬅ NEW FIELD DEFAULT
+    category: '', 
+    sub_category: '', 
+    location: '', 
+    deadline: '', 
+    description: '', 
+    requirements: '', 
+    status: 'active',
   });
 
   useEffect(() => {
@@ -45,9 +53,15 @@ function CreateJob() {
       }
 
       const newJob = await jobsAPI.create({
-        title: formData.title, category: formData.category, sub_category: formData.sub_category || null,
-        location: formData.location, deadline: formData.deadline, description: formData.description,
-        requirements: formData.requirements || null, status: formData.status,
+        title: formData.title, 
+        type: formData.type, // ⬅ SENDING NEW FIELD TO DB
+        category: formData.category, 
+        sub_category: formData.sub_category || null,
+        location: formData.location, 
+        deadline: formData.deadline, 
+        description: formData.description,
+        requirements: formData.requirements || null, 
+        status: formData.status,
       });
 
       alert('Job posted successfully!');
@@ -75,31 +89,61 @@ function CreateJob() {
           <div>
             <h3 className="text-lg font-bold text-navy mb-4 pb-2 border-b border-gray-100">📋 Job Information</h3>
             <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
-              <div className="md:col-span-2"><label className="block text-sm font-medium text-charcoal mb-1">Job Title *</label><input type="text" name="title" value={formData.title} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Senior Software Engineer" /></div>
+              
+              <div className="md:col-span-2">
+                <label className="block text-sm font-medium text-charcoal mb-1">Job Title *</label>
+                <input type="text" name="title" value={formData.title} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Senior Software Engineer" />
+              </div>
+
+              {/* 🎯 NEW JOB TYPE DROPDOWN */}
+              <div>
+                <label className="block text-sm font-medium text-charcoal mb-1">Job Type *</label>
+                <select name="type" value={formData.type} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white focus:outline-none focus:border-sky">
+                  <option value="Academic">📚 Academic (Teaching/Faculty)</option>
+                  <option value="Non-Academic">💼 Non-Academic (Admin/Support)</option>
+                </select>
+              </div>
+
               <div>
                 <label className="block text-sm font-medium text-charcoal mb-1">Category *</label>
                 <select name="category" value={formData.category} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg bg-white focus:outline-none focus:border-sky">
                   <option value="">Select Category</option>
-                  <option value="Engineering">⚙️ Engineering</option>
-                  <option value="Management">📊 Management</option>
-                  <option value="Legal Studies">⚖️ Legal Studies</option>
-                  <option value="Architecture">📐 Architecture</option>
-                  <option value="Agriculture">🌾 Agriculture</option>
-                  <option value="Nursing">🩺 Nursing</option>
-                  <option value="Allied Science">🔬 Allied Science</option>
-                  <option value="Hospitality">🏨 Hospitality</option>
-                  <option value="Computer Application">💻 Computer Application</option>
-                  <option value="Media & Mass Communication">📺 Media & Mass Communication</option>
-                  <option value="Design">🎨 Design</option>
-                  <option value="Liberal Arts">📖 Liberal Arts</option>
-                  <option value="Education">🎓 Education</option>
-                  <option value="Forensic Sciences">🔎 Forensic Sciences</option>
-                  <option value="Others">📁 Others</option>
+                  <optgroup label="Academics">
+                    <option value="Engineering">⚙️ Engineering</option>
+                    <option value="Management">📊 Management</option>
+                    <option value="Legal Studies">⚖️ Legal Studies</option>
+                    <option value="Architecture">📐 Architecture</option>
+                    <option value="Agriculture">🌾 Agriculture</option>
+                    <option value="Nursing">🩺 Nursing</option>
+                    <option value="Allied Science">🔬 Allied Science</option>
+                    <option value="Education">🎓 Education</option>
+                    <option value="Liberal Arts">📖 Liberal Arts</option>
+                    <option value="Forensic Sciences">🔎 Forensic Sciences</option>
+                  </optgroup>
+                  <optgroup label="Non-Academics">
+                    <option value="Computer Application">💻 Computer Application</option>
+                    <option value="Hospitality">🏨 Hospitality</option>
+                    <option value="Media & Mass Communication">📺 Media & Mass Communication</option>
+                    <option value="Design">🎨 Design</option>
+                    <option value="Others">📁 Others</option>
+                  </optgroup>
                 </select>
               </div>
-              <div><label className="block text-sm font-medium text-charcoal mb-1">Sub-Category</label><input type="text" name="sub_category" value={formData.sub_category} onChange={handleChange} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Computer Science" /></div>
-              <div><label className="block text-sm font-medium text-charcoal mb-1">Location *</label><input type="text" name="location" value={formData.location} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Bangalore" /></div>
-              <div><label className="block text-sm font-medium text-charcoal mb-1">Application Deadline *</label><input type="date" name="deadline" value={formData.deadline} onChange={handleChange} required min={today} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" /></div>
+
+              <div>
+                <label className="block text-sm font-medium text-charcoal mb-1">Sub-Category</label>
+                <input type="text" name="sub_category" value={formData.sub_category} onChange={handleChange} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Computer Science" />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-charcoal mb-1">Location *</label>
+                <input type="text" name="location" value={formData.location} onChange={handleChange} required className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" placeholder="e.g., Bangalore" />
+              </div>
+              
+              <div>
+                <label className="block text-sm font-medium text-charcoal mb-1">Application Deadline *</label>
+                <input type="date" name="deadline" value={formData.deadline} onChange={handleChange} required min={today} className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-sky" />
+              </div>
             </div>
           </div>
 
@@ -126,8 +170,7 @@ function CreateJob() {
           {error && <p className="text-red-500 text-sm text-center bg-red-50 p-3 rounded-lg">{error}</p>}
 
           <div className="flex gap-3">
-            {/* 🎯 Using the premium Button component */}
-            <Button type="submit" disabled={submitting} rounded="rounded-lg" className="flex-1 py-3">
+            <Button type="submit" disabled={submitting} fullWidth={true} rounded="rounded-lg" className="py-3">
               {submitting ? 'Publishing...' : '🚀 Publish Job'}
             </Button>
             <Link to="/admin" className="px-6 py-3 bg-white text-navy border border-gray-200 rounded-lg font-medium hover:border-sky transition text-center">Cancel</Link>
