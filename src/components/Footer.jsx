@@ -7,9 +7,9 @@ function Footer() {
       {/* Glowing Top Line */}
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-sky to-transparent opacity-70 z-20"></div>
 
-      {/* 🎯 MASSIVE BACKGROUND TEXT */}
+      {/* 🎯 MASSIVE BACKGROUND TEXT (DO NOT MOVE) */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none z-0">
-        <span className="text-[18vw] font-black text-white/[0.03] tracking-tighter uppercase whitespace-nowrap">
+        <span className="text-[18vw] font-black text-white/[0.03] tracking-tighter uppercase whitespace-nowrap leading-none">
           Douglas
         </span>
       </div>
@@ -22,7 +22,6 @@ function Footer() {
           {/* Brand Column */}
           <div className="md:col-span-2">
             <Link to="/" className="flex items-center gap-3 mb-4 group">
-              {/* 🎯 LOGO BACKGROUND REMOVED */}
               <img
                 src="/dec-logo.png"
                 alt="Douglas Educational Consultants"
@@ -32,15 +31,12 @@ function Footer() {
                 <span className="text-xl font-bold text-white leading-tight">
                   Douglas Educational Consultants<br /> 
                   <span className="text-sky text-sm font-semibold tracking-wide">
-                  Delhi, India
+                    Delhi, India
+                  </span>
                 </span>
-                </span>
-
               </div>
             </Link>
-            <p className="text-sm text-gray-400 max-w-sm mt-4 leading-relaxed">
-              
-            </p>
+            <p className="text-sm text-gray-400 max-w-sm mt-4 leading-relaxed"></p>
           </div>
 
           {/* Quick Links */}
@@ -68,16 +64,21 @@ function Footer() {
                   LinkedIn
                 </a>
               </li>
-              
             </ul>
           </div>
         </div>
 
-        {/* Bottom Section: Copyright */}
-        <div className="pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500 relative z-20">
-          <p>© 2026 Douglas Educational Consultants. All rights reserved.</p>
-          <p>Built by PHAZE AI PVT LIMITED</p>
+        {/* ✅ Line cleanly between DOUGLAS and Copyright */}
+        <div className="relative">
+          <div className="absolute top-[65px] left-0 right-0 border-t border-white/15 pointer-events-none z-10"></div>
+
+          {/* Bottom Section: Copyright (increased pt-12 to create gap below line) */}
+          <div className="pt-16 flex flex-col md:flex-row items-center justify-between gap-8 text-xs text-gray-500 relative z-20">
+            <p>© 2026 Douglas Educational Consultants. All rights reserved.</p>
+            <p>Built by PHAZE AI PVT LIMITED</p>
+          </div>
         </div>
+
       </div>
     </footer>
   );
