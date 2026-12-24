@@ -69,7 +69,7 @@ function Footer() {
 
         {/* WHITE LINE + COPYRIGHT ROW */}
         <div className="border-t border-white/20 pt-5 flex flex-col md:flex-row items-center justify-between gap-3 text-xs text-gray-400 relative z-20">
-          <p>© 2026 Douglas Educational Consultants. All rights reserved.</p>
+          <p>© 2026 Douglas Educational Consultants. </p>
           <p>Built by PHAZE AI PVT LIMITED</p>
         </div>
       </div>
