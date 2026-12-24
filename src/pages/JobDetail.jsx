@@ -4,7 +4,7 @@ import { supabase } from '../lib/supabaseClient';
 import { jobsAPI } from '../lib/api';
 import Navbar from '../components/Navbar';
 import Footer from '../components/Footer';
-import Button from '../components/Button'; // ⬅ IMPORTED PREMIUM BUTTON
+import Button from '../components/Button';
 
 function JobDetail() {
   const { id } = useParams();
@@ -28,14 +28,12 @@ function JobDetail() {
   }, [id]);
 
   async function handleApply() {
-    // 1. Check if user is logged in
     const { data } = await supabase.auth.getUser();
     if (!data.user) {
       alert('Please login to apply for this job');
       navigate('/login');
       return;
     }
-    // 2. Redirect to apply form
     navigate(`/apply/${id}`);
   }
 
@@ -79,33 +77,54 @@ function JobDetail() {
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
           {/* LEFT: Job Details */}
           <div className="lg:col-span-2 bg-white p-8 rounded-2xl shadow-sm">
-            <span className="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-navy">
-              {job.category}
-            </span>
+            {/* Category & Type Badges */}
+            <div className="flex flex-wrap gap-2 mb-4">
+              <span className="inline-block px-3 py-1 rounded-full text-xs font-bold text-white bg-navy">
+                {job.category}
+              </span>
+              {job.type && (
+                <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-sky/10 text-sky">
+                  {job.type}
+                </span>
+              )}
+            </div>
 
-            <h1 className="text-3xl font-bold text-navy mt-4 mb-3">
+            <h1 className="text-3xl font-bold text-navy mb-3">
               {job.title}
             </h1>
 
-            <div className="flex flex-wrap gap-4 text-sm text-charcoal/60 mb-6">
+            {/* 🆕 Job Meta Info (Location, Sub-category, Employment Type, Duration, Deadline) */}
+            <div className="flex flex-wrap gap-3 text-sm text-charcoal/70 mb-6">
               <span>📍 {job.location}</span>
               {job.sub_category && <span>🏷️ {job.sub_category}</span>}
+              {job.employment_type && (
+                <span className="bg-green-50 text-green-700 px-2.5 py-0.5 rounded-full font-medium">
+                  ⏰ {job.employment_type}
+                </span>
+              )}
+              {job.duration && (
+                <span className="bg-blue-50 text-blue-700 px-2.5 py-0.5 rounded-full font-medium">
+                  📅 {job.duration}
+                </span>
+              )}
               <span>
-                📅 Deadline: {new Date(job.deadline).toLocaleDateString('en-IN')}
+                🗓️ Deadline: {new Date(job.deadline).toLocaleDateString('en-IN')}
               </span>
             </div>
 
             <hr className="my-6 border-gray-100" />
 
             <h2 className="text-xl font-bold text-navy mb-3">Job Description</h2>
-            <p className="text-charcoal/80 leading-relaxed mb-6">
+            <p className="text-charcoal/80 leading-relaxed mb-6 whitespace-pre-line">
               {job.description || 'No description provided.'}
             </p>
 
             {job.requirements && (
               <>
                 <h2 className="text-xl font-bold text-navy mb-3">Requirements</h2>
-                <p className="text-charcoal/80 leading-relaxed">{job.requirements}</p>
+                <p className="text-charcoal/80 leading-relaxed whitespace-pre-line">
+                  {job.requirements}
+                </p>
               </>
             )}
           </div>
@@ -118,10 +137,22 @@ function JobDetail() {
               </h3>
 
               <div className="space-y-3 text-sm text-charcoal/70 mb-6">
+                {/* 🆕 Dynamic Employment Type instead of hardcoded "Full-time" */}
                 <div className="flex justify-between">
-                  <span>Position</span>
-                  <span className="font-medium text-navy">Full-time</span>
+                  <span>Employment Type</span>
+                  <span className="font-medium text-navy">
+                    {job.employment_type || 'Full-Time'}
+                  </span>
                 </div>
+
+                {/* 🆕 Dynamic Duration */}
+                {job.duration && (
+                  <div className="flex justify-between">
+                    <span>Duration</span>
+                    <span className="font-medium text-navy">{job.duration}</span>
+                  </div>
+                )}
+
                 <div className="flex justify-between">
                   <span>Location</span>
                   <span className="font-medium text-navy">{job.location}</span>
@@ -138,7 +169,6 @@ function JobDetail() {
                 </div>
               </div>
 
-              {/* 🎯 APPLY NOW BUTTON WITH LASER */}
               <Button 
                 onClick={handleApply} 
                 fullWidth={true} 
