@@ -9,8 +9,8 @@ function Footer() {
 
       <div className="max-w-7xl mx-auto px-6 pt-16 relative z-10">
         
-        {/* TOP SECTION: Brand on left, Quick Links & Contact grouped on right */}
-        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-10 mb-8">
+        {/* TOP SECTION: Brand, Quick Links, Contact all on the SAME horizontal line */}
+        <div className="flex flex-col md:flex-row md:items-start md:justify-between gap-8 mb-8">
           
           {/* Brand Column */}
           <div className="text-left">
@@ -31,11 +31,11 @@ function Footer() {
             </Link>
           </div>
 
-          {/* Right side: Quick Links & Contact closer together */}
-          <div className="flex gap-10 md:gap-14 text-left">
+          {/* Right side: Quick Links & Contact grouped on the same line */}
+          <div className="flex gap-10 md:gap-16 text-left">
             {/* Quick Links */}
             <div>
-              <h4 className="font-semibold text-white mb-3">Quick Links</h4>
+              <h4 className="font-semibold text-white mb-4 leading-none">Quick Links</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li><Link to="/" className="hover:text-sky transition">Home</Link></li>
                 <li><Link to="/jobs" className="hover:text-sky transition">Browse Jobs</Link></li>
@@ -45,7 +45,7 @@ function Footer() {
 
             {/* Contact */}
             <div>
-              <h4 className="font-semibold text-white mb-3">Contact</h4>
+              <h4 className="font-semibold text-white mb-4 leading-none">Contact</h4>
               <ul className="space-y-2 text-sm text-gray-400">
                 <li>
                   <a href="mailto:reachdouglas@gmail.com" className="hover:text-sky transition">
@@ -74,7 +74,7 @@ function Footer() {
         </div>
       </div>
 
-      {/* ✅ DOUGLAS WATERMARK CENTERED BELOW COPYRIGHT */}
+      {/* DOUGLAS WATERMARK CENTERED BELOW COPYRIGHT */}
       <div className="w-full flex justify-center pointer-events-none select-none overflow-hidden relative z-0 pb-2">
         <span className="text-[16vw] font-black text-white/[0.04] tracking-tighter uppercase whitespace-nowrap leading-[0.8]">
           Douglas
