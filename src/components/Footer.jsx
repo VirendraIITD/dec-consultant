@@ -7,7 +7,7 @@ function Footer() {
       {/* Glowing Top Line */}
       <div className="absolute top-0 left-0 w-full h-[2px] bg-gradient-to-r from-transparent via-sky to-transparent opacity-70 z-20"></div>
 
-      {/* 🎯 MASSIVE BACKGROUND TEXT (DO NOT MOVE) */}
+      {/* 🎯 MASSIVE BACKGROUND TEXT (UNCHANGED) */}
       <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden select-none z-0">
         <span className="text-[18vw] font-black text-white/[0.03] tracking-tighter uppercase whitespace-nowrap leading-none">
           Douglas
@@ -68,12 +68,11 @@ function Footer() {
           </div>
         </div>
 
-        {/* ✅ Line cleanly between DOUGLAS and Copyright */}
+        {/* ✅ Line & Copyright: increased pt-32 creates a clear gap */}
         <div className="relative">
-          <div className="absolute top-[65px] left-0 right-0 border-t border-white/15 pointer-events-none z-10"></div>
+          
 
-          {/* Bottom Section: Copyright (increased pt-12 to create gap below line) */}
-          <div className="pt-16 flex flex-col md:flex-row items-center justify-between gap-8 text-xs text-gray-500 relative z-20">
+          <div className="pt-20 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-gray-500 relative z-20">
             <p>© 2026 Douglas Educational Consultants. All rights reserved.</p>
             <p>Built by PHAZE AI PVT LIMITED</p>
           </div>
